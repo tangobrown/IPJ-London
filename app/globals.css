@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white text-ink font-sans antialiased;
+  }
+
+  /* Default link styling per the brief: green-600, ink on hover, no underline. */
+  a {
+    @apply text-green-600 transition-colors;
+  }
+  a:hover {
+    @apply text-ink;
+  }
+
+  /* Respect reduced-motion globally. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Primary button: green-500, white Barlow 600, square corners, green-600 hover. */
+  .btn-primary {
+    @apply inline-flex items-center justify-center bg-green-500 px-[26px] py-4 font-sans
+      text-[15px] font-semibold leading-none text-white transition-colors
+      hover:bg-green-600 focus-visible:outline focus-visible:outline-2
+      focus-visible:outline-offset-2 focus-visible:outline-green-600;
+  }
+
+  /* Outline / ghost button used on hero + feature blocks. */
+  .btn-outline {
+    @apply inline-flex items-center gap-4 border border-green-600 px-[19px] py-[13px]
+      text-[17px] font-semibold text-green-600 transition-colors
+      hover:bg-green-600 hover:text-white;
+  }
+  .btn-outline-light {
+    @apply inline-flex items-center gap-4 border border-white px-[19px] py-[13px]
+      text-[17px] font-semibold text-white transition-colors
+      hover:bg-white hover:text-ink;
+  }
+}
+
+@layer utilities {
+  /* Script accent word: larger than the H1, tight line-height so it doesn't
+     push the line apart, and fades in once its font has loaded. */
+  .script-word {
+    @apply font-script text-green-script;
+    line-height: 0.7;
+    letter-spacing: 0;
+  }
+}
