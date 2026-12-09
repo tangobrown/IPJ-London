@@ -130,7 +130,7 @@ export default function AboutPage() {
                 width={466}
                 height={400}
                 quality={90}
-                className="h-[100px] w-auto"
+                className="h-[100px] w-auto self-start"
               />
               <h3 className="m-0 text-[23px] font-semibold">Our network &amp; capabilities</h3>
               <p className="m-0 text-[17px] leading-[1.75]">
@@ -147,7 +147,7 @@ export default function AboutPage() {
                 width={466}
                 height={400}
                 quality={90}
-                className="h-[100px] w-auto"
+                className="h-[100px] w-auto self-start"
               />
               <h3 className="m-0 text-[23px] font-semibold">A proud MillerKnoll partner</h3>
               <p className="m-0 text-[17px] leading-[1.75]">
