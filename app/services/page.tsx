@@ -14,29 +14,29 @@ export const metadata: Metadata = {
 const OFFER = [
   {
     icon: '/assets/services/icon-consulting.png',
-    w: 80,
-    h: 80,
+    w: 466,
+    h: 400,
     title: 'Consulting',
     body: 'Need advice on budget planning, feasibility studies, furniture auditing, space planning, benchmarking, design and aesthetics? Bring us in at the very start of your project. We’ll ask all the right questions to fully understand your specific needs and help you get things right from the outset, saving time and money in the long run.',
   },
   {
     icon: '/assets/services/icon-procurement.png',
-    w: 85,
-    h: 80,
+    w: 466,
+    h: 400,
     title: 'Procurement',
     body: 'Because of who and what we know, we can source and supply optimal furniture options for even the most esoteric projects. We’ve got access to a vast range of sustainably sourced and rigorously tested products that look incredible and last (almost) forever. Our supplier relationships allow us to find the furniture that best fits your goals, budget and scale.',
   },
   {
     icon: '/assets/services/icon-completion.png',
-    w: 84,
-    h: 82,
+    w: 466,
+    h: 400,
     title: 'Completion',
     body: 'Processing, production tracking, warehousing, delivery and installation: consider it all taken care of when you work with us. We’ve honed our processes into a well-oiled machine over the years. Even very occasional, unavoidable snags are rectified in double-quick time. So you can sit back, put your feet up and win internal or client plaudits for how your project is progressing.',
   },
   {
     icon: '/assets/services/icon-aftercare.png',
-    w: 80,
-    h: 82,
+    w: 466,
+    h: 400,
     title: 'Aftercare',
     body: 'Keep your peace of mind with a post-project maintenance contract. We’ll look after all your future furniture requirements, oversee warranty management and handle any other issues or updates to make sure all your equipment not only starts off in good order, but stays that way for the long term.',
   },
@@ -103,6 +103,7 @@ export default function ServicesPage() {
                 src="/assets/services/hero.png"
                 alt="Lounge seating in a modern office"
                 fill
+                quality={90}
                 sizes="(max-width: 768px) 100vw, 444px"
                 className="object-cover"
               />
@@ -123,7 +124,7 @@ export default function ServicesPage() {
           <div className="grid grid-cols-1 gap-x-[72px] gap-y-14 md:grid-cols-2">
             {OFFER.map((o) => (
               <div key={o.title} className="grid grid-cols-[80px_minmax(0,1fr)] items-start gap-7">
-                <Image src={o.icon} alt="" width={o.w} height={o.h} className="w-20" />
+                <Image src={o.icon} alt="" width={o.w} height={o.h} quality={90} className="w-20" />
                 <div className="flex flex-col gap-3.5">
                   <h3 className="m-0 text-[26px] font-semibold">{o.title}</h3>
                   <p className={body}>{o.body}</p>
@@ -161,6 +162,7 @@ export default function ServicesPage() {
                 src="/assets/services/commercial.png"
                 alt="Commercial office workstations"
                 fill
+                quality={90}
                 sizes="(max-width: 768px) 100vw, 660px"
                 className="object-cover"
               />
@@ -178,6 +180,7 @@ export default function ServicesPage() {
                 src="/assets/services/residential.png"
                 alt="Residential dining room"
                 fill
+                quality={90}
                 sizes="(max-width: 768px) 100vw, 660px"
                 className="object-cover"
               />
@@ -302,8 +305,9 @@ export default function ServicesPage() {
               <Image
                 src="/assets/services/map.png"
                 alt="World map showing IPJ London project locations"
-                width={802}
-                height={455}
+                width={2571}
+                height={1445}
+                quality={90}
                 sizes="(max-width: 1024px) 100vw, 860px"
                 className="h-auto w-full max-w-[860px]"
               />

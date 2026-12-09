@@ -50,6 +50,7 @@ export function ProjectsGrid({ projects }: { projects: GridProject[] }) {
                 src={p.image}
                 alt={`${p.title}, ${p.sub}`}
                 fill
+                quality={90}
                 sizes="(max-width: 768px) 100vw, (max-width: 1360px) 50vw, 662px"
                 className="object-cover transition-transform duration-[400ms] ease-out group-hover:scale-[1.03]"
               />

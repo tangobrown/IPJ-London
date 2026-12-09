@@ -13,29 +13,29 @@ export const metadata: Metadata = {
 const FOCUS = [
   {
     icon: '/assets/sustainability/icon-policy.png',
-    w: 84,
-    h: 84,
+    w: 466,
+    h: 400,
     title: 'Policy & governance',
     body: 'We’re totally committed to maintaining compliance with ISO 14001:2015 and other relevant legislation. We conduct regular internal audits including an annual management review. We’re also subject to independent audits by recognised bodies which sometimes include our customers themselves.',
   },
   {
     icon: '/assets/sustainability/icon-targets.png',
-    w: 84,
-    h: 84,
+    w: 466,
+    h: 400,
     title: 'Meeting our targets',
     body: 'We set ambitious environmental objectives and targets following our audits and management review. They’re communicated across the entire team and everyone buys into them completely – we all have a long-term stake in achieving successful outcomes.',
   },
   {
     icon: '/assets/sustainability/icon-earth.png',
-    w: 84,
-    h: 84,
+    w: 466,
+    h: 400,
     title: 'Earth-sensitive materials and production',
     body: 'As a service provider in a product-led industry, direct relationships with manufacturers is a must for us. We’ll never select furniture from a catalogue with no questions asked. If a piece of furniture hasn’t been designed with minimal impact, long product lifecycle and a circular economy in mind, it’s a deal-breaker for us.',
   },
   {
     icon: '/assets/sustainability/icon-people.png',
-    w: 96,
-    h: 84,
+    w: 466,
+    h: 400,
     title: 'People',
     body: 'We fundamentally believe that everyone should be treated fairly and equally, with respect and dignity. This is our unbreakable code when it comes to our own people and the employees of our partners and suppliers.',
   },
@@ -67,6 +67,7 @@ export default function SustainabilityPage() {
               src="/assets/sustainability/river.png"
               alt="Aerial view of a river winding through forest"
               fill
+              quality={90}
               sizes="(max-width: 768px) 100vw, 660px"
               className="object-cover"
             />
@@ -101,7 +102,7 @@ export default function SustainabilityPage() {
           <div className="grid grid-cols-1 gap-x-[72px] gap-y-12 md:grid-cols-2">
             {FOCUS.map((f) => (
               <div key={f.title} className="grid grid-cols-[84px_minmax(0,1fr)] items-start gap-6">
-                <Image src={f.icon} alt="" width={f.w} height={f.h} className="w-[84px]" />
+                <Image src={f.icon} alt="" width={f.w} height={f.h} quality={90} className="w-[84px]" />
                 <div className="flex flex-col gap-3.5">
                   <h3 className="m-0 text-[26px] font-semibold leading-[1.35]">{f.title}</h3>
                   <p className="m-0 text-[17px] leading-[1.75]">{f.body}</p>
@@ -113,11 +114,16 @@ export default function SustainabilityPage() {
       </section>
 
       {/* Forest quote band */}
-      <section
-        className="flex min-h-[380px] items-center justify-center bg-forest bg-cover bg-center px-5 py-20 lg:min-h-[480px] lg:px-8 lg:py-24"
-        style={{ backgroundImage: "url('/assets/sustainability/forest-band.png')" }}
-      >
-        <div className="mx-auto flex max-w-[880px] flex-col items-center gap-6 text-center">
+      <section className="relative flex min-h-[380px] items-center justify-center overflow-hidden bg-forest px-5 py-20 lg:min-h-[480px] lg:px-8 lg:py-24">
+        <Image
+          src="/assets/sustainability/forest-band.png"
+          alt=""
+          fill
+          quality={90}
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="relative z-10 mx-auto flex max-w-[880px] flex-col items-center gap-6 text-center">
           <blockquote className="m-0 font-serif text-[clamp(1.25rem,2.4vw,1.5625rem)] font-bold leading-[1.35] text-white [text-shadow:0_1px_14px_rgba(0,0,0,.45)] [text-wrap:pretty]">
             &ldquo;Furniture should be leading other industries in the drive to a circular economy.
             You can make furniture from so many materials - bio-derived and recycled, not just

@@ -94,6 +94,7 @@ export function ProjectGallery({ title, images }: { title: string; images: strin
               alt={`${title} — image ${i + 1}`}
               fill
               priority={i === 0}
+              quality={90}
               sizes="(max-width: 768px) 100vw, 1098px"
               className="object-cover"
             />
@@ -183,6 +184,7 @@ export function ProjectGallery({ title, images }: { title: string; images: strin
               src={images[index]}
               alt={`${title} — image ${index + 1}`}
               fill
+              quality={95}
               sizes="100vw"
               className="object-contain"
             />

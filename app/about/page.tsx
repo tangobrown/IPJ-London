@@ -42,6 +42,7 @@ export default function AboutPage() {
               src="/assets/about/team.png"
               alt="The IPJ London team"
               fill
+              quality={90}
               sizes="(max-width: 1360px) 100vw, 1360px"
               className="object-cover"
             />
@@ -84,6 +85,7 @@ export default function AboutPage() {
                 src="/assets/about/vision.png"
                 alt="Home-from-work lounge setting"
                 fill
+                quality={90}
                 sizes="(max-width: 768px) 100vw, 660px"
                 className="object-cover"
               />
@@ -183,6 +185,7 @@ export default function AboutPage() {
                     src={m.image}
                     alt={m.name}
                     fill
+                    quality={90}
                     sizes="337px"
                     className="object-cover"
                   />

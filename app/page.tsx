@@ -36,22 +36,22 @@ const slides: Slide[] = FEATURED_SLUGS.flatMap((slug) => {
 const FEATURES = [
   {
     icon: '/assets/icon-ideals.png',
-    w: 115,
-    h: 105,
+    w: 466,
+    h: 400,
     title: 'Inhabit your ideals',
     body: 'With furniture design that complements your brand values, setting and space. Set the stage for success by balancing residential comfort and familiarity with commercial functionality and performance.',
   },
   {
     icon: '/assets/icon-getit.png',
-    w: 118,
-    h: 105,
+    w: 466,
+    h: 400,
     title: 'We get it',
     body: 'If you’ve seen it (or imagined it), we can source it. Our depth of industry experience and jam-packed digital rolodex mean we know exactly where to look. Our global supply network guarantees we can deliver.',
   },
   {
     icon: '/assets/icon-date.png',
-    w: 111,
-    h: 105,
+    w: 466,
+    h: 400,
     title: 'Set the date',
     body: 'Even small hitches can cause huge repercussions for furniture fit-outs. Smooth your transition, minimize upheaval and confidently book your unveiling date thanks to our project management expertise.',
   },
@@ -94,7 +94,7 @@ export default function HomePage() {
         <div className="grid grid-cols-1 gap-12 md:grid-cols-3 lg:gap-16">
           {FEATURES.map((f) => (
             <div key={f.title} className="flex flex-col items-start gap-5">
-              <Image src={f.icon} alt="" width={f.w} height={f.h} className="h-[102px] w-auto" />
+              <Image src={f.icon} alt="" width={f.w} height={f.h} quality={90} className="h-[102px] w-auto" />
               <h3 className="m-0 font-serif text-[clamp(1.5rem,2.5vw,2rem)] font-bold">
                 {f.title}
               </h3>
@@ -112,6 +112,7 @@ export default function HomePage() {
               src="/assets/meeting.png"
               alt="IPJ London founders in conversation"
               fill
+              quality={90}
               sizes="(max-width: 768px) 100vw, 860px"
               className="object-cover"
             />
@@ -137,11 +138,16 @@ export default function HomePage() {
       </Container>
 
       {/* Full-bleed forest band */}
-      <section
-        className="flex min-h-[460px] items-end bg-forest bg-cover bg-center px-5 pb-16 pt-24 lg:min-h-[615px] lg:px-8 lg:pb-[73px]"
-        style={{ backgroundImage: "url('/assets/forest.png')" }}
-      >
-        <div className="mx-auto flex w-full max-w-site flex-col items-start gap-8">
+      <section className="relative flex min-h-[460px] items-end overflow-hidden bg-forest px-5 pb-16 pt-24 lg:min-h-[615px] lg:px-8 lg:pb-[73px]">
+        <Image
+          src="/assets/forest.png"
+          alt=""
+          fill
+          quality={90}
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="relative z-10 mx-auto flex w-full max-w-site flex-col items-start gap-8">
           <h2 className="m-0 max-w-[478px] font-serif text-[clamp(1.6rem,3vw,2rem)] font-bold leading-[1.35] text-white [text-shadow:0_1px_13px_rgba(0,0,0,.35)]">
             The only environment we wouldn’t transform… is the one we all inhabit.
           </h2>

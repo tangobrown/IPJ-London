@@ -66,6 +66,7 @@ export function FeaturedSlideshow({ slides }: { slides: Slide[] }) {
             alt={`${s.title}, ${s.sub}`}
             fill
             priority={i === 0}
+            quality={90}
             sizes="(max-width: 768px) 100vw, 1360px"
             className="object-cover"
           />
