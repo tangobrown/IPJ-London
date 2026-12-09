@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import { Container } from '@/components/Container'
 import { ScriptWord } from '@/components/ScriptWord'
 import { SectionLabel } from '@/components/SectionLabel'
+import { ManufacturerGrid } from '@/components/ManufacturerGrid'
 import { TEAM } from '@/lib/team'
 
 export const metadata: Metadata = {
@@ -222,14 +223,7 @@ export default function AboutPage() {
             <h2 className="m-0 font-serif text-[clamp(1.9rem,4vw,2.5625rem)] font-bold">
               Our Manufacturers
             </h2>
-            <Image
-              src="/assets/about/manufacturers.png"
-              alt="Logos of the manufacturers IPJ London works with"
-              width={1220}
-              height={1425}
-              sizes="(max-width: 1360px) 100vw, 1220px"
-              className="h-auto w-full max-w-[1220px]"
-            />
+            <ManufacturerGrid />
           </div>
         </Container>
       </section>
