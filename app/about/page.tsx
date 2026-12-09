@@ -127,8 +127,9 @@ export default function AboutPage() {
               <Image
                 src="/assets/about/icon-network.png"
                 alt=""
-                width={100}
-                height={100}
+                width={466}
+                height={400}
+                quality={90}
                 className="h-[100px] w-auto"
               />
               <h3 className="m-0 text-[23px] font-semibold">Our network &amp; capabilities</h3>
@@ -143,8 +144,9 @@ export default function AboutPage() {
               <Image
                 src="/assets/about/icon-millerknoll.png"
                 alt=""
-                width={120}
-                height={100}
+                width={466}
+                height={400}
+                quality={90}
                 className="h-[100px] w-auto"
               />
               <h3 className="m-0 text-[23px] font-semibold">A proud MillerKnoll partner</h3>
