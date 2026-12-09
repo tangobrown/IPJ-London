@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
+import { Reveal } from '@/components/Reveal'
 
 export interface GridProject {
   slug: string
@@ -40,8 +41,8 @@ export function ProjectsGrid({ projects }: { projects: GridProject[] }) {
   return (
     <>
       <ul className="grid grid-cols-1 gap-9 md:grid-cols-2">
-        {visible.map((p) => (
-          <li key={p.slug}>
+        {visible.map((p, i) => (
+          <Reveal as="li" key={p.slug} direction="up" delay={(i % STEP) * 70}>
             <Link
               href={`/projects/${p.slug}`}
               className="group relative block aspect-[588/394] overflow-hidden bg-grey-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600"
@@ -64,7 +65,7 @@ export function ProjectsGrid({ projects }: { projects: GridProject[] }) {
                 </span>
               </div>
             </Link>
-          </li>
+          </Reveal>
         ))}
       </ul>
 

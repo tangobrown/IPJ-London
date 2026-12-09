@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { Container } from '@/components/Container'
 import { ScriptWord } from '@/components/ScriptWord'
 import { SectionLabel } from '@/components/SectionLabel'
+import { Reveal } from '@/components/Reveal'
 import { pageMeta } from '@/lib/seo'
 
 export const metadata = pageMeta({
@@ -85,7 +86,7 @@ export default function ServicesPage() {
       <section className="pt-10 [background-image:linear-gradient(to_bottom,#ffffff_94%,#f4f4f4_94%)] md:[background-image:linear-gradient(to_bottom,#ffffff_85%,#f4f4f4_85%)] lg:pt-11">
         <Container>
           <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,1fr)_444px] lg:gap-[72px]">
-            <div className="order-2 flex flex-col gap-8 pb-12 md:order-none lg:pb-28">
+            <Reveal className="order-2 flex flex-col gap-8 pb-12 md:order-none lg:pb-28" direction="left">
               <h1 className="m-0 font-serif text-[clamp(2.5rem,6vw,4.375rem)] font-bold leading-[1.05] tracking-[-0.5px]">
                 Next-gen spaces,
                 <br />
@@ -95,8 +96,8 @@ export default function ServicesPage() {
               <p className="m-0 text-[clamp(1.0625rem,2.2vw,1.3125rem)] leading-[1.6]">
                 We source and supply furniture that elevates your working environment.
               </p>
-            </div>
-            <div className="relative order-1 aspect-square w-full max-w-[444px] overflow-hidden bg-grey-200 md:order-none">
+            </Reveal>
+            <Reveal className="relative order-1 aspect-square w-full max-w-[444px] overflow-hidden bg-grey-200 md:order-none" direction="right">
               <Image
                 src="/assets/services/hero.png"
                 alt="Lounge seating in a modern office"
@@ -105,7 +106,7 @@ export default function ServicesPage() {
                 sizes="(max-width: 768px) 100vw, 444px"
                 className="object-cover"
               />
-            </div>
+            </Reveal>
           </div>
         </Container>
       </section>
@@ -113,21 +114,23 @@ export default function ServicesPage() {
       {/* Services we offer */}
       <section className="bg-grey-50 px-0 pb-16 pt-5 lg:pb-28">
         <Container>
-          <h2 className={`mb-8 ${h2}`}>Services we offer:</h2>
-          <p className="m-0 mb-14 max-w-[800px] text-[17px] leading-[1.75]">
-            Whether you’re relocating, taking on new premises or enhancing an existing space, we’ll
-            keep your project running quickly and seamlessly, so you can get on with what you do
-            best.
-          </p>
+          <Reveal direction="up">
+            <h2 className={`mb-8 ${h2}`}>Services we offer:</h2>
+            <p className="m-0 mb-14 max-w-[800px] text-[17px] leading-[1.75]">
+              Whether you’re relocating, taking on new premises or enhancing an existing space, we’ll
+              keep your project running quickly and seamlessly, so you can get on with what you do
+              best.
+            </p>
+          </Reveal>
           <div className="grid grid-cols-1 gap-x-[72px] gap-y-14 md:grid-cols-2">
-            {OFFER.map((o) => (
-              <div key={o.title} className="grid grid-cols-[80px_minmax(0,1fr)] items-start gap-7">
+            {OFFER.map((o, i) => (
+              <Reveal key={o.title} direction="up" delay={(i % 2) * 90} className="grid grid-cols-[80px_minmax(0,1fr)] items-start gap-7">
                 <Image src={o.icon} alt="" width={o.w} height={o.h} quality={90} className="w-20" />
                 <div className="flex flex-col gap-3.5">
                   <h3 className="m-0 text-[26px] font-semibold">{o.title}</h3>
                   <p className={body}>{o.body}</p>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </Container>
@@ -137,7 +140,7 @@ export default function ServicesPage() {
       <section className="pt-16 lg:pt-20">
         <Container>
           <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-2 lg:gap-[72px]">
-            <div className="order-2 flex flex-col gap-5 md:order-none">
+            <Reveal className="order-2 flex flex-col gap-5 md:order-none" direction="left">
               <SectionLabel>Commercial</SectionLabel>
               <h2 className={`mt-3 ${h2}`}>Commercial Furniture Supply</h2>
               <p className={body}>
@@ -154,8 +157,8 @@ export default function ServicesPage() {
                 experiences.
               </p>
               <ItemRow items={COMMERCIAL_ITEMS} />
-            </div>
-            <div className="relative order-1 aspect-square w-full overflow-hidden bg-grey-200 md:order-none">
+            </Reveal>
+            <Reveal className="relative order-1 aspect-square w-full overflow-hidden bg-grey-200 md:order-none" direction="right">
               <Image
                 src="/assets/services/commercial.png"
                 alt="Commercial office workstations"
@@ -164,7 +167,7 @@ export default function ServicesPage() {
                 sizes="(max-width: 768px) 100vw, 660px"
                 className="object-cover"
               />
-            </div>
+            </Reveal>
           </div>
         </Container>
       </section>
@@ -173,7 +176,7 @@ export default function ServicesPage() {
       <section className="pt-20 lg:pt-28">
         <Container>
           <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-2 lg:gap-[72px]">
-            <div className="relative aspect-square w-full overflow-hidden bg-grey-200">
+            <Reveal className="relative aspect-square w-full overflow-hidden bg-grey-200" direction="left">
               <Image
                 src="/assets/services/residential.png"
                 alt="Residential dining room"
@@ -182,8 +185,8 @@ export default function ServicesPage() {
                 sizes="(max-width: 768px) 100vw, 660px"
                 className="object-cover"
               />
-            </div>
-            <div className="flex flex-col gap-5">
+            </Reveal>
+            <Reveal className="flex flex-col gap-5" direction="right">
               <SectionLabel>Residential</SectionLabel>
               <h2 className={`mt-3 ${h2}`}>Residential Supply</h2>
               <p className={body}>
@@ -202,7 +205,7 @@ export default function ServicesPage() {
                 with us today.
               </p>
               <ItemRow items={RESIDENTIAL_ITEMS} />
-            </div>
+            </Reveal>
           </div>
         </Container>
       </section>
@@ -210,9 +213,11 @@ export default function ServicesPage() {
       {/* Move Management Services */}
       <section className="pt-20 lg:pt-28">
         <Container>
-          <h2 className={`mb-10 ${h2}`}>Move Management Services</h2>
+          <Reveal direction="up">
+            <h2 className={`mb-10 ${h2}`}>Move Management Services</h2>
+          </Reveal>
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_400px] lg:gap-16">
-            <div className="flex flex-col gap-4">
+            <Reveal className="flex flex-col gap-4" direction="left">
               <p className={body}>
                 We’re extremely well versed in helping your furniture and IT equipment slot into a
                 new home, hassle-free. We’ve helped organisations of all kinds to relocate offices
@@ -224,8 +229,8 @@ export default function ServicesPage() {
                 out your workplace change requirements as they develop, offering crucial support on
                 a daily, weekly or monthly basis as your project progresses.
               </p>
-            </div>
-            <div className="flex flex-col gap-4 text-[17px] leading-[1.7]">
+            </Reveal>
+            <Reveal className="flex flex-col gap-4 text-[17px] leading-[1.7]" direction="up" delay={90}>
               <p className="m-0 font-semibold">Our move management services include:</p>
               <ul className="m-0 list-disc pl-8">
                 <li>Office Moving</li>
@@ -247,8 +252,8 @@ export default function ServicesPage() {
                 <li>Furniture clearance</li>
                 <li>Storage</li>
               </ul>
-            </div>
-            <div className="relative aspect-square w-full overflow-hidden bg-grey-200">
+            </Reveal>
+            <Reveal className="relative aspect-square w-full overflow-hidden bg-grey-200" direction="right">
               <Image
                 src="/assets/services/move.png"
                 alt="Office meeting space with circular light"
@@ -256,7 +261,7 @@ export default function ServicesPage() {
                 sizes="(max-width: 1024px) 100vw, 400px"
                 className="object-cover"
               />
-            </div>
+            </Reveal>
           </div>
         </Container>
       </section>
@@ -264,7 +269,7 @@ export default function ServicesPage() {
       {/* Space Utilisation Surveys */}
       <section className="pt-20 lg:pt-24">
         <Container>
-          <div className="flex flex-col gap-4 border-l-2 border-green-600 bg-grey-50 px-6 py-12 lg:px-20 lg:py-16">
+          <Reveal className="flex flex-col gap-4 border-l-2 border-green-600 bg-grey-50 px-6 py-12 lg:px-20 lg:py-16" direction="up">
             <h2 className={`mb-3 ${h2}`}>Space Utilisation Surveys</h2>
             <p className={body}>
               Our survey reports are designed to help you unlock your premises’ value and potential.
@@ -276,14 +281,14 @@ export default function ServicesPage() {
               The process is simple and unobtrusive – we’ll complete it without impacting your daily
               operations.
             </p>
-          </div>
+          </Reveal>
         </Container>
       </section>
 
       {/* Global Capabilities */}
       <section className="pt-20 lg:pt-24">
         <Container>
-          <div className="flex flex-col gap-4">
+          <Reveal className="flex flex-col gap-4" direction="up">
             <h2 className={`mb-6 ${h2}`}>Global Capabilities</h2>
             <p className={`max-w-[780px] ${body}`}>
               We can deliver all types of furniture anywhere in the world. Your cargo will arrive
@@ -296,9 +301,9 @@ export default function ServicesPage() {
               installation team, ensuring we meet the requirements and deadlines of your project.
               Need to know more? Get in touch with us today.
             </p>
-          </div>
+          </Reveal>
           <div className="mt-10 grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_420px]">
-            <div className="flex flex-col items-center gap-4">
+            <Reveal className="flex flex-col items-center gap-4" direction="left">
               <p className="m-0 text-[17px] italic">We’ve transformed spaces across the globe…</p>
               <Image
                 src="/assets/services/map.png"
@@ -309,8 +314,8 @@ export default function ServicesPage() {
                 sizes="(max-width: 1024px) 100vw, 860px"
                 className="h-auto w-full max-w-[860px]"
               />
-            </div>
-            <div className="flex flex-col gap-4 bg-grey-50 px-6 py-7 text-[17px] leading-[1.7]">
+            </Reveal>
+            <Reveal className="flex flex-col gap-4 bg-grey-50 px-6 py-7 text-[17px] leading-[1.7]" direction="right">
               <p className="m-0">
                 <strong className="font-semibold">Europe /</strong> Amsterdam, Barcelona, Belfast,
                 Brussels, Dublin, Germany, Madrid, Milan, Paris, Romania, Sweden, Ukraine, Warsaw,
@@ -326,7 +331,7 @@ export default function ServicesPage() {
               <p className="m-0">
                 <strong className="font-semibold">Asia /</strong> Beijing, Tokyo
               </p>
-            </div>
+            </Reveal>
           </div>
         </Container>
       </section>

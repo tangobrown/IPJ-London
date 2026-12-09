@@ -1,5 +1,6 @@
 import { Container } from '@/components/Container'
 import { ContactForm } from '@/components/ContactForm'
+import { Reveal } from '@/components/Reveal'
 import { SITE } from '@/lib/site'
 import { pageMeta } from '@/lib/seo'
 
@@ -18,7 +19,7 @@ export default function ContactPage() {
   return (
     <>
       <Container width="narrow" className="pt-16 lg:pt-24">
-        <div className="flex flex-col gap-8">
+        <Reveal className="flex flex-col gap-8" direction="up">
           <h1 className="m-0 font-serif text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-[1.1]">
             Contact Us
           </h1>
@@ -26,13 +27,13 @@ export default function ContactPage() {
             Ready to create your perfect home for work? Send us your project enquiry or any
             questions for our team.
           </p>
-        </div>
+        </Reveal>
       </Container>
 
       <Container width="narrow" className="pt-14 lg:pt-[76px]">
         <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-2 lg:gap-[66px]">
           {/* Contact details + map */}
-          <div className="flex flex-col gap-10">
+          <Reveal className="flex flex-col gap-10" direction="left">
             <div className="flex flex-col gap-5 text-[19px] leading-[1.45]">
               <div className="flex flex-col">
                 <strong className="font-semibold">Phone:</strong>
@@ -64,10 +65,12 @@ export default function ContactPage() {
               referrerPolicy="no-referrer-when-downgrade"
               className="block h-[320px] w-full border-0"
             />
-          </div>
+          </Reveal>
 
           {/* Enquiry form */}
-          <ContactForm />
+          <Reveal direction="right">
+            <ContactForm />
+          </Reveal>
         </div>
       </Container>
     </>

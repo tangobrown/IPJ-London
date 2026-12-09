@@ -4,6 +4,7 @@ import { Container } from '@/components/Container'
 import { ScriptWord } from '@/components/ScriptWord'
 import { SectionLabel } from '@/components/SectionLabel'
 import { ManufacturerGrid } from '@/components/ManufacturerGrid'
+import { Reveal } from '@/components/Reveal'
 import { TEAM } from '@/lib/team'
 import { pageMeta } from '@/lib/seo'
 
@@ -20,7 +21,7 @@ export default function AboutPage() {
     <>
       {/* Mission hero */}
       <Container className="pt-16 lg:pt-28">
-        <div className="flex flex-col gap-8">
+        <Reveal className="flex flex-col gap-8" direction="up">
           <h1 className="m-0 font-serif text-[clamp(2.5rem,6vw,4.375rem)] font-bold leading-[1.1] tracking-[-0.5px]">
             At IPJ London,
             <br />
@@ -30,7 +31,7 @@ export default function AboutPage() {
           <p className="m-0 text-[clamp(1.0625rem,2.2vw,1.3125rem)] leading-[1.75]">
             …to make productivity part of the furniture in your organisation.
           </p>
-        </div>
+        </Reveal>
       </Container>
 
       {/* Team photo bleeding into grey */}
@@ -39,7 +40,7 @@ export default function AboutPage() {
         style={{ backgroundImage: 'linear-gradient(to bottom, #ffffff 58%, #f4f4f4 58%)' }}
       >
         <Container>
-          <div className="relative aspect-[1210/517] w-full overflow-hidden bg-grey-200">
+          <Reveal className="relative aspect-[1210/517] w-full overflow-hidden bg-grey-200" direction="up">
             <Image
               src="/assets/about/team.png"
               alt="The IPJ London team"
@@ -48,7 +49,7 @@ export default function AboutPage() {
               sizes="(max-width: 1360px) 100vw, 1360px"
               className="object-cover"
             />
-          </div>
+          </Reveal>
         </Container>
       </section>
 
@@ -56,7 +57,7 @@ export default function AboutPage() {
       <section className="bg-grey-50 py-16 lg:py-28">
         <Container>
           <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-2 lg:gap-[72px]">
-            <div className="flex flex-col gap-5">
+            <Reveal className="flex flex-col gap-5" direction="left">
               <SectionLabel>Our vision</SectionLabel>
               <h2 className="m-0 mt-3 font-serif text-[clamp(1.9rem,4vw,2.5625rem)] font-bold leading-[1.2]">
                 Your home for work
@@ -81,8 +82,8 @@ export default function AboutPage() {
                 rigidity. We believe in chic, sustainable elegance that helps people perform at
                 their best, wherever they are.
               </p>
-            </div>
-            <div className="relative aspect-square w-full overflow-hidden bg-grey-200">
+            </Reveal>
+            <Reveal className="relative aspect-square w-full overflow-hidden bg-grey-200" direction="right">
               <Image
                 src="/assets/about/vision.png"
                 alt="Home-from-work lounge setting"
@@ -91,14 +92,14 @@ export default function AboutPage() {
                 sizes="(max-width: 768px) 100vw, 660px"
                 className="object-cover"
               />
-            </div>
+            </Reveal>
           </div>
         </Container>
       </section>
 
       {/* Green CTA band */}
       <section className="bg-green-band px-5 py-16 lg:px-8 lg:py-[66px]">
-        <div className="mx-auto flex max-w-[800px] flex-col items-center gap-8 text-center">
+        <Reveal className="mx-auto flex max-w-[800px] flex-col items-center gap-8 text-center" direction="up">
           <p className="m-0 text-[clamp(1.0625rem,2.2vw,1.1875rem)] font-medium leading-[1.6] text-white [text-wrap:pretty]">
             Working closely with architects, designers and procurement managers, we can provide a
             complete furniture specification package to perfectly encapsulate your aspirations and
@@ -110,22 +111,22 @@ export default function AboutPage() {
           >
             Message Us Now
           </Link>
-        </div>
+        </Reveal>
       </section>
 
       {/* About us */}
       <section className="border-b border-grey-200 py-16 lg:py-24">
         <Container>
           <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-3 lg:gap-[72px]">
-            <div className="flex flex-col gap-7">
+            <Reveal className="flex flex-col gap-7" direction="up">
               <SectionLabel>About us</SectionLabel>
               <h2 className="m-0 font-serif text-[clamp(1.4rem,2.4vw,1.75rem)] font-bold leading-[1.3] [text-wrap:pretty]">
                 IPJ London provides furniture consultancy, interior design and project management
                 services, simplifying the supply of furniture and equipment for commercial,
                 industrial and private business. In other words, we’re genuine armchair experts.
               </h2>
-            </div>
-            <div className="flex flex-col gap-5">
+            </Reveal>
+            <Reveal className="flex flex-col gap-5" direction="up" delay={80}>
               <Image
                 src="/assets/about/icon-network.png"
                 alt=""
@@ -141,8 +142,8 @@ export default function AboutPage() {
                 your requirements. We’ve completed projects of all shapes and sizes to an
                 exceptional standard, as a glance at our portfolio will demonstrate.
               </p>
-            </div>
-            <div className="flex flex-col gap-5">
+            </Reveal>
+            <Reveal className="flex flex-col gap-5" direction="up" delay={160}>
               <Image
                 src="/assets/about/icon-millerknoll.png"
                 alt=""
@@ -157,7 +158,7 @@ export default function AboutPage() {
                 world we live in. We design for the good of humankind, shaping a future that’s more
                 sustainable, caring, and beautiful for all people and our planet.
               </p>
-            </div>
+            </Reveal>
           </div>
         </Container>
       </section>
@@ -180,8 +181,10 @@ export default function AboutPage() {
 
           <div className="mt-10 flex flex-col">
             {TEAM.map((m) => (
-              <article
+              <Reveal
+                as="article"
                 key={m.id}
+                direction="up"
                 className="grid grid-cols-1 items-center gap-8 border-b border-grey-200 py-10 md:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:py-14"
               >
                 <div className="relative mx-auto aspect-square w-[clamp(200px,45vw,337px)] overflow-hidden rounded-full bg-grey-200 md:mx-0">
@@ -211,7 +214,7 @@ export default function AboutPage() {
                     {m.email}
                   </a>
                 </div>
-              </article>
+              </Reveal>
             ))}
           </div>
         </Container>
@@ -220,12 +223,12 @@ export default function AboutPage() {
       {/* Our Manufacturers */}
       <section className="pt-16 lg:pt-20">
         <Container>
-          <div className="flex flex-col gap-10">
+          <Reveal className="flex flex-col gap-10" direction="up">
             <h2 className="m-0 font-serif text-[clamp(1.9rem,4vw,2.5625rem)] font-bold">
               Our Manufacturers
             </h2>
             <ManufacturerGrid />
-          </div>
+          </Reveal>
         </Container>
       </section>
     </>
