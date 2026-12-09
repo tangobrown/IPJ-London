@@ -99,8 +99,8 @@ export default function ServicesPage() {
             </Reveal>
             <Reveal className="relative order-1 aspect-square w-full max-w-[444px] overflow-hidden bg-grey-200 md:order-none" direction="right">
               <Image
-                src="/assets/services/hero.png"
-                alt="Lounge seating in a modern office"
+                src="/assets/services/hero.jpg"
+                alt="A relaxed home-from-work lounge setting"
                 fill
                 quality={90}
                 sizes="(max-width: 768px) 100vw, 444px"
