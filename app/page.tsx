@@ -145,7 +145,7 @@ export default function HomePage() {
           fill
           quality={90}
           sizes="100vw"
-          className="scale-105 object-cover object-center blur-[3px]"
+          className="scale-105 object-cover object-center blur-[5px]"
         />
         <div className="relative z-10 mx-auto flex w-full max-w-site flex-col items-start gap-8">
           <h2 className="m-0 max-w-[478px] font-serif text-[clamp(1.6rem,3vw,2rem)] font-bold leading-[1.35] text-white [text-shadow:0_1px_13px_rgba(0,0,0,.35)]">
