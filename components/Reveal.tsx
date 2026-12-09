@@ -4,11 +4,11 @@ import { useEffect, useState, type ElementType, type ReactNode } from 'react'
 
 export type RevealDirection = 'up' | 'left' | 'right' | 'none'
 
-/** Starting offset per direction. Kept subtle (24–32px). */
+/** Starting offset per direction. Kept very subtle (12–16px). */
 const HIDDEN: Record<RevealDirection, string> = {
-  up: 'opacity-0 translate-y-6',
-  left: 'opacity-0 -translate-x-8',
-  right: 'opacity-0 translate-x-8',
+  up: 'opacity-0 translate-y-3',
+  left: 'opacity-0 -translate-x-4',
+  right: 'opacity-0 translate-x-4',
   none: 'opacity-0',
 }
 
@@ -54,8 +54,8 @@ export function Reveal({
     <Tag
       ref={setEl}
       data-reveal=""
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
-      className={`transition-[transform,opacity] duration-700 ease-out ${
+      style={delay ? { transitionDelay: `${Math.round(delay * 0.5)}ms` } : undefined}
+      className={`transition-[transform,opacity] duration-[600ms] ease-out ${
         shown ? 'translate-x-0 translate-y-0 opacity-100' : HIDDEN[direction]
       } ${className}`}
     >
