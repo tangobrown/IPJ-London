@@ -104,7 +104,7 @@ export function FeaturedSlideshow({ slides }: { slides: Slide[] }) {
               <path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z" />
             </svg>
           </button>
-          <div className="absolute bottom-6 right-6 flex gap-1.5 md:right-16">
+          <div className="absolute bottom-6 right-6 hidden gap-1.5 md:right-16 md:flex">
             {slides.map((s, i) => (
               <button
                 key={s.href}
