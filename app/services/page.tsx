@@ -81,10 +81,7 @@ export default function ServicesPage() {
   return (
     <>
       {/* Hero */}
-      <section
-        className="pt-10 lg:pt-11"
-        style={{ backgroundImage: 'linear-gradient(to bottom, #ffffff 62%, #f4f4f4 62%)' }}
-      >
+      <section className="pt-10 [background-image:linear-gradient(to_bottom,#ffffff_94%,#f4f4f4_94%)] md:[background-image:linear-gradient(to_bottom,#ffffff_85%,#f4f4f4_85%)] lg:pt-11">
         <Container>
           <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,1fr)_444px] lg:gap-[72px]">
             <div className="order-2 flex flex-col gap-8 pb-12 md:order-none lg:pb-28">
