@@ -74,7 +74,7 @@ export function Header() {
   return (
     <header
       className={`sticky top-0 z-50 border-b border-grey-200 bg-white shadow-header transition-[padding] duration-300 ${
-        scrolled ? 'py-1.5' : 'py-[13px]'
+        scrolled ? 'py-[5px]' : 'py-[10px]'
       }`}
     >
       <div className="mx-auto grid w-full max-w-[1920px] grid-cols-[1fr_auto] items-center gap-4 px-5 lg:grid-cols-[1fr_auto_1fr] lg:gap-8 lg:px-8">
@@ -84,8 +84,8 @@ export function Header() {
             src={logo}
             alt="IPJ London"
             priority
-            sizes="108px"
-            className={`h-auto transition-[width] duration-300 ${scrolled ? 'w-[76px]' : 'w-[108px]'}`}
+            sizes="98px"
+            className={`h-auto transition-[width] duration-300 ${scrolled ? 'w-[68px]' : 'w-[98px]'}`}
           />
         </Link>
 
@@ -141,7 +141,7 @@ export function Header() {
           className="fixed inset-0 z-50 flex flex-col bg-white lg:hidden animate-[fade-in_.2s_ease]"
         >
           <div className="flex items-center justify-between border-b border-grey-200 px-5 py-[13px]">
-            <Image src={logo} alt="IPJ London" sizes="108px" className="h-auto w-[108px]" />
+            <Image src={logo} alt="IPJ London" sizes="98px" className="h-auto w-[98px]" />
             <button
               ref={closeRef}
               type="button"

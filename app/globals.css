@@ -58,8 +58,12 @@
   /* Script accent word: larger than the H1, tight line-height so it doesn't
      push the line apart, and fades in once its font has loaded. */
   .script-word {
-    @apply font-script text-green-script;
+    @apply font-script font-normal text-green-script;
     line-height: 0.7;
     letter-spacing: 0;
+    /* MetroScript ships a single 400 weight. The accent word sits inside
+       font-bold H1s, so prevent the browser faking bold (which looks outlined). */
+    font-synthesis: none;
+    -webkit-text-stroke: 0;
   }
 }
