@@ -4,17 +4,7 @@ import createMDX from '@next/mdx'
 const nextConfig = {
   pageExtensions: ['ts', 'tsx', 'mdx'],
   reactStrictMode: true,
-  images: {
-    // Project gallery originals are downloaded into /public, but we keep the
-    // live WordPress host allow-listed as a fallback for any remote <Image>.
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'ipjlondon.com',
-        pathname: '/wp-content/uploads/**',
-      },
-    ],
-  },
+  // All imagery is served from /public — no remote image hosts are allow-listed.
   async redirects() {
     return [
       // Keep the old WordPress portfolio URLs working (permanent redirect).
