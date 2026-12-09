@@ -21,10 +21,25 @@ export function Header() {
   const closeRef = useRef<HTMLButtonElement>(null)
   const menuBtnRef = useRef<HTMLButtonElement>(null)
 
-  // Shrink the header once scrolled more than 20px.
+  // Shrink the header on scroll. Shrinking the sticky, in-flow header changes
+  // the document height, which scroll-anchoring compensates by nudging
+  // scrollY — so a single threshold oscillates ("pulses") near the top.
+  // Use hysteresis (shrink past 80px, expand under 20px): the 60px dead-zone
+  // is wider than the header's height change, so it can't bounce back.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    onScroll()
+    let ticking = false
+    const update = () => {
+      ticking = false
+      const y = window.scrollY
+      setScrolled((prev) => (prev ? y > 20 : y > 80))
+    }
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true
+        requestAnimationFrame(update)
+      }
+    }
+    update()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
