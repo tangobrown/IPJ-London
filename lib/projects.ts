@@ -18,6 +18,8 @@ export interface Project {
   sub: string
   /** Local gallery image paths, in display order. */
   images: string[]
+  /** Grid card cover image (matches the live site). Not part of the detail gallery order. */
+  cover: string
   details: ProjectDetail[]
   body: string[]
 }
@@ -28,6 +30,7 @@ export const PROJECTS: Project[] = [
     title: 'Phaidon International',
     sub: 'London HQ',
     images: ['/projects/phaidon/01.jpg', '/projects/phaidon/02.jpg', '/projects/phaidon/03.jpg', '/projects/phaidon/04.jpg', '/projects/phaidon/05.jpg', '/projects/phaidon/06.jpg', '/projects/phaidon/07.jpg', '/projects/phaidon/08.jpg', '/projects/phaidon/09.jpg', '/projects/phaidon/10.jpg', '/projects/phaidon/11.jpg'],
+    cover: '/projects/phaidon/10.jpg',
     details: [
     { label: 'Project', value: 'Phaidon International' },
     { label: 'Scope', value: 'London HQ' },
@@ -49,6 +52,7 @@ export const PROJECTS: Project[] = [
     title: 'The Crown Estate',
     sub: 'Landlord, Cat A+',
     images: ['/projects/the-crown-estate/01.jpg', '/projects/the-crown-estate/02.jpg', '/projects/the-crown-estate/03.jpg', '/projects/the-crown-estate/04.jpg', '/projects/the-crown-estate/05.jpg', '/projects/the-crown-estate/06.jpg', '/projects/the-crown-estate/07.jpg', '/projects/the-crown-estate/08.jpg', '/projects/the-crown-estate/09.jpg', '/projects/the-crown-estate/10.jpg', '/projects/the-crown-estate/11.jpg', '/projects/the-crown-estate/12.jpg', '/projects/the-crown-estate/13.jpg', '/projects/the-crown-estate/14.jpg'],
+    cover: '/projects/the-crown-estate/01.jpg',
     details: [
     { label: 'Project', value: 'The Crown Estate' },
     { label: 'Scope', value: 'Landlord, Cat A+' },
@@ -68,6 +72,7 @@ export const PROJECTS: Project[] = [
     title: 'Britishland 199 Bishopsgate',
     sub: 'London HQ',
     images: ['/projects/britishland-199-bishopsgate/01.jpg', '/projects/britishland-199-bishopsgate/02.jpg', '/projects/britishland-199-bishopsgate/03.jpg', '/projects/britishland-199-bishopsgate/04.jpg', '/projects/britishland-199-bishopsgate/05.jpg', '/projects/britishland-199-bishopsgate/06.jpg', '/projects/britishland-199-bishopsgate/07.jpg', '/projects/britishland-199-bishopsgate/08.jpg', '/projects/britishland-199-bishopsgate/09.jpg', '/projects/britishland-199-bishopsgate/10.jpg', '/projects/britishland-199-bishopsgate/11.jpg'],
+    cover: '/projects/britishland-199-bishopsgate/03.jpg',
     details: [
     { label: 'Project', value: 'Britishland 199 Bishopsgate' },
     { label: 'Scope', value: 'London HQ' },
@@ -88,6 +93,7 @@ export const PROJECTS: Project[] = [
     title: 'Britishland 155 Bishopsgate',
     sub: 'London HQ',
     images: ['/projects/britishland-155-bishopsgate/01.jpg', '/projects/britishland-155-bishopsgate/02.jpg', '/projects/britishland-155-bishopsgate/03.jpg', '/projects/britishland-155-bishopsgate/04.jpg', '/projects/britishland-155-bishopsgate/05.jpg', '/projects/britishland-155-bishopsgate/06.jpg', '/projects/britishland-155-bishopsgate/07.jpg', '/projects/britishland-155-bishopsgate/08.jpg', '/projects/britishland-155-bishopsgate/09.jpg', '/projects/britishland-155-bishopsgate/10.jpg'],
+    cover: '/projects/britishland-155-bishopsgate/09.jpg',
     details: [
     { label: 'Project', value: 'Britishland 155 Bishopsgate' },
     { label: 'Scope', value: 'London HQ' },
@@ -108,6 +114,7 @@ export const PROJECTS: Project[] = [
     title: 'Prime Depot',
     sub: 'London HQ',
     images: ['/projects/prime-depot/01.jpg', '/projects/prime-depot/02.jpg', '/projects/prime-depot/03.jpg', '/projects/prime-depot/04.jpg', '/projects/prime-depot/05.jpg', '/projects/prime-depot/06.jpg', '/projects/prime-depot/07.jpg', '/projects/prime-depot/08.jpg', '/projects/prime-depot/09.jpg', '/projects/prime-depot/10.jpg', '/projects/prime-depot/11.jpg', '/projects/prime-depot/12.jpg'],
+    cover: '/projects/prime-depot/cover.jpg',
     details: [
     { label: 'Project', value: 'Prime Depot' },
     { label: 'Scope', value: 'London HQ' },
@@ -126,6 +133,7 @@ export const PROJECTS: Project[] = [
     title: 'Core Five',
     sub: 'New Head Office',
     images: ['/projects/core-five/01.jpg', '/projects/core-five/02.jpg', '/projects/core-five/03.jpg', '/projects/core-five/04.jpg', '/projects/core-five/05.jpg', '/projects/core-five/06.jpg', '/projects/core-five/07.jpg', '/projects/core-five/08.jpg', '/projects/core-five/09.jpg', '/projects/core-five/10.jpg'],
+    cover: '/projects/core-five/cover.jpg',
     details: [
     { label: 'Project', value: 'Core Five' },
     { label: 'Scope', value: 'New Head Office' },
@@ -145,6 +153,7 @@ export const PROJECTS: Project[] = [
     title: 'REVCAP',
     sub: 'London HQ',
     images: ['/projects/revcap/01.jpg', '/projects/revcap/02.jpg', '/projects/revcap/03.jpg', '/projects/revcap/04.jpg', '/projects/revcap/05.jpg', '/projects/revcap/06.jpg', '/projects/revcap/07.jpg', '/projects/revcap/08.jpg', '/projects/revcap/09.jpg'],
+    cover: '/projects/revcap/cover.jpg',
     details: [
     { label: 'Project', value: 'REVCAP' },
     { label: 'Scope', value: 'London HQ' },
@@ -165,6 +174,7 @@ export const PROJECTS: Project[] = [
     title: 'EU Networks',
     sub: 'Canary Wharf, London',
     images: ['/projects/eu-networks/01.jpg', '/projects/eu-networks/02.jpg', '/projects/eu-networks/03.jpg', '/projects/eu-networks/04.jpg', '/projects/eu-networks/05.jpg', '/projects/eu-networks/06.jpg', '/projects/eu-networks/07.jpg'],
+    cover: '/projects/eu-networks/07.jpg',
     details: [
     { label: 'Project', value: 'EU Networks' },
     { label: 'Scope', value: 'Canary Wharf, London' },
@@ -187,6 +197,7 @@ export const PROJECTS: Project[] = [
     title: 'WSGR',
     sub: 'London HQ',
     images: ['/projects/wsgr/01.jpg', '/projects/wsgr/02.jpg', '/projects/wsgr/03.jpg', '/projects/wsgr/04.jpg', '/projects/wsgr/05.jpg', '/projects/wsgr/06.jpg', '/projects/wsgr/07.jpg', '/projects/wsgr/08.jpg', '/projects/wsgr/09.jpg', '/projects/wsgr/10.jpg'],
+    cover: '/projects/wsgr/cover.jpg',
     details: [
     { label: 'Project', value: 'WSGR' },
     { label: 'Scope', value: 'London HQ' },
@@ -207,6 +218,7 @@ export const PROJECTS: Project[] = [
     title: 'Everest Madrid',
     sub: 'New Headquarters',
     images: ['/projects/everest-madrid/01.jpg', '/projects/everest-madrid/02.jpg', '/projects/everest-madrid/03.jpg', '/projects/everest-madrid/04.jpg', '/projects/everest-madrid/05.jpg', '/projects/everest-madrid/06.jpg', '/projects/everest-madrid/07.jpg', '/projects/everest-madrid/08.jpg', '/projects/everest-madrid/09.jpg', '/projects/everest-madrid/10.jpg'],
+    cover: '/projects/everest-madrid/08.jpg',
     details: [
     { label: 'Project', value: 'Everest Madrid' },
     { label: 'Scope', value: 'New Headquarters' },
@@ -226,6 +238,7 @@ export const PROJECTS: Project[] = [
     title: 'Aveva',
     sub: 'New Headquarters',
     images: ['/projects/aveva/01.jpg', '/projects/aveva/02.jpg', '/projects/aveva/03.jpg', '/projects/aveva/04.jpg', '/projects/aveva/05.jpg', '/projects/aveva/06.jpg', '/projects/aveva/07.jpg', '/projects/aveva/08.jpg', '/projects/aveva/09.jpg', '/projects/aveva/10.jpg'],
+    cover: '/projects/aveva/01.jpg',
     details: [
     { label: 'Project', value: 'Aveva' },
     { label: 'Scope', value: 'New Headquarters' },
@@ -243,6 +256,7 @@ export const PROJECTS: Project[] = [
     title: 'AM Fresh',
     sub: 'New Headquarters',
     images: ['/projects/am-fresh/01.jpg', '/projects/am-fresh/02.jpg', '/projects/am-fresh/03.jpg', '/projects/am-fresh/04.jpg', '/projects/am-fresh/05.jpg', '/projects/am-fresh/06.jpg', '/projects/am-fresh/07.jpg', '/projects/am-fresh/08.jpg', '/projects/am-fresh/09.jpg', '/projects/am-fresh/10.jpg', '/projects/am-fresh/11.jpg', '/projects/am-fresh/12.jpg'],
+    cover: '/projects/am-fresh/07.jpg',
     details: [
     { label: 'Project', value: 'AM Fresh' },
     { label: 'Scope', value: 'New Headquarters' },
@@ -261,6 +275,7 @@ export const PROJECTS: Project[] = [
     title: 'Holland Green',
     sub: 'Residential',
     images: ['/projects/holland-green/01.jpg', '/projects/holland-green/02.jpg', '/projects/holland-green/03.jpg', '/projects/holland-green/04.jpg', '/projects/holland-green/05.jpg', '/projects/holland-green/06.jpg', '/projects/holland-green/07.jpg', '/projects/holland-green/08.jpg', '/projects/holland-green/09.jpg'],
+    cover: '/projects/holland-green/02.jpg',
     details: [
     { label: 'Project', value: 'Holland Green' },
     { label: 'Scope', value: 'Residential' },
@@ -278,6 +293,7 @@ export const PROJECTS: Project[] = [
     title: 'Petersham Road',
     sub: 'Marketing Suite',
     images: ['/projects/petersham-road/01.jpg', '/projects/petersham-road/02.jpg', '/projects/petersham-road/03.jpg', '/projects/petersham-road/04.jpg', '/projects/petersham-road/05.jpg', '/projects/petersham-road/06.jpg'],
+    cover: '/projects/petersham-road/01.jpg',
     details: [
     { label: 'Project', value: 'Petersham Road' },
     { label: 'Scope', value: 'Marketing Suite' },
@@ -295,6 +311,7 @@ export const PROJECTS: Project[] = [
     title: 'Sanofi',
     sub: 'New Headquarters',
     images: ['/projects/sanofi/01.jpg', '/projects/sanofi/02.jpg', '/projects/sanofi/03.jpg', '/projects/sanofi/04.jpg', '/projects/sanofi/05.jpg', '/projects/sanofi/06.jpg', '/projects/sanofi/07.jpg', '/projects/sanofi/08.jpg', '/projects/sanofi/09.jpg', '/projects/sanofi/10.jpg', '/projects/sanofi/11.jpg', '/projects/sanofi/12.jpg', '/projects/sanofi/13.jpg'],
+    cover: '/projects/sanofi/01.jpg',
     details: [
     { label: 'Project', value: 'Sanofi' },
     { label: 'Scope', value: 'New Headquarters' },
@@ -312,6 +329,7 @@ export const PROJECTS: Project[] = [
     title: 'Global Energy Supplier',
     sub: 'New Headquarters',
     images: ['/projects/global-energy-supplier/01.jpg', '/projects/global-energy-supplier/02.jpg', '/projects/global-energy-supplier/03.jpg', '/projects/global-energy-supplier/04.jpg', '/projects/global-energy-supplier/05.jpg', '/projects/global-energy-supplier/06.jpg', '/projects/global-energy-supplier/07.jpg', '/projects/global-energy-supplier/08.jpg'],
+    cover: '/projects/global-energy-supplier/02.jpg',
     details: [
     { label: 'Project', value: 'Global Energy Supplier' },
     { label: 'Scope', value: 'New Headquarters' },
@@ -330,6 +348,7 @@ export const PROJECTS: Project[] = [
     title: 'Intermediate Capital Group',
     sub: 'New Headquarters',
     images: ['/projects/intermediate-capital-group/01.jpg', '/projects/intermediate-capital-group/02.jpg', '/projects/intermediate-capital-group/03.jpg', '/projects/intermediate-capital-group/04.jpg', '/projects/intermediate-capital-group/05.jpg', '/projects/intermediate-capital-group/06.jpg', '/projects/intermediate-capital-group/07.jpg', '/projects/intermediate-capital-group/08.jpg', '/projects/intermediate-capital-group/09.jpg', '/projects/intermediate-capital-group/10.jpg', '/projects/intermediate-capital-group/11.jpg', '/projects/intermediate-capital-group/12.jpg', '/projects/intermediate-capital-group/13.jpg', '/projects/intermediate-capital-group/14.jpg'],
+    cover: '/projects/intermediate-capital-group/14.jpg',
     details: [
     { label: 'Project', value: 'Intermediate Capital Group' },
     { label: 'Scope', value: 'New Headquarters' },
@@ -347,6 +366,7 @@ export const PROJECTS: Project[] = [
     title: 'ADI',
     sub: 'New Office',
     images: ['/projects/adi/01.jpg', '/projects/adi/02.jpg', '/projects/adi/03.jpg', '/projects/adi/04.jpg', '/projects/adi/05.jpg', '/projects/adi/06.jpg', '/projects/adi/07.jpg', '/projects/adi/08.jpg', '/projects/adi/09.jpg', '/projects/adi/10.jpg'],
+    cover: '/projects/adi/02.jpg',
     details: [
     { label: 'Project', value: 'ADI' },
     { label: 'Scope', value: 'New Office' },
@@ -364,6 +384,7 @@ export const PROJECTS: Project[] = [
     title: 'Coverys',
     sub: 'New Headquarters',
     images: ['/projects/coverys/01.jpg', '/projects/coverys/02.jpg', '/projects/coverys/03.jpg', '/projects/coverys/04.jpg', '/projects/coverys/05.jpg', '/projects/coverys/06.jpg', '/projects/coverys/07.jpg', '/projects/coverys/08.jpg', '/projects/coverys/09.jpg', '/projects/coverys/10.jpg', '/projects/coverys/11.jpg', '/projects/coverys/12.jpg'],
+    cover: '/projects/coverys/07.jpg',
     details: [
     { label: 'Project', value: 'Coverys' },
     { label: 'Scope', value: 'New Headquarters' },
@@ -383,6 +404,7 @@ export const PROJECTS: Project[] = [
     title: 'Farsound',
     sub: 'New Headquarters',
     images: ['/projects/farsound/01.jpg', '/projects/farsound/02.jpg', '/projects/farsound/03.jpg', '/projects/farsound/04.jpg', '/projects/farsound/05.jpg', '/projects/farsound/06.jpg', '/projects/farsound/07.jpg', '/projects/farsound/08.jpg', '/projects/farsound/09.jpg', '/projects/farsound/10.jpg', '/projects/farsound/11.jpg'],
+    cover: '/projects/farsound/10.jpg',
     details: [
     { label: 'Project', value: 'Farsound' },
     { label: 'Scope', value: 'New Headquarters' },
@@ -400,6 +422,7 @@ export const PROJECTS: Project[] = [
     title: 'Local Government Association',
     sub: 'Office Refurbishment',
     images: ['/projects/local-government-association/01.jpg', '/projects/local-government-association/02.jpg', '/projects/local-government-association/03.jpg', '/projects/local-government-association/04.jpg', '/projects/local-government-association/05.jpg', '/projects/local-government-association/06.jpg', '/projects/local-government-association/07.jpg'],
+    cover: '/projects/local-government-association/03.jpg',
     details: [
     { label: 'Project', value: 'Local Government Association' },
     { label: 'Scope', value: 'Office Refurbishment' },

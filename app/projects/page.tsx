@@ -16,7 +16,7 @@ const gridProjects: GridProject[] = PROJECTS.map((p) => ({
   slug: p.slug,
   title: p.title,
   sub: p.sub,
-  image: p.images[0],
+  image: p.cover,
 }))
 
 export default function ProjectsPage() {
