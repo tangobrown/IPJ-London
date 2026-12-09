@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { Container } from '@/components/Container'
 import { ProjectGallery } from '@/components/ProjectGallery'
 import { getProject, PROJECT_SLUGS } from '@/lib/projects'
+import { pageMeta } from '@/lib/seo'
 
 export function generateStaticParams() {
   return PROJECT_SLUGS.map((slug) => ({ slug }))
@@ -19,25 +20,14 @@ function truncate(s: string, n = 160) {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const p = getProject(params.slug)
   if (!p) return {}
-  const description = truncate(p.body[0] ?? `${p.title}, ${p.sub}.`)
-  return {
-    title: p.title,
+  const description = truncate(p.body[0] ?? `${p.title}, ${p.sub}. A furniture project by IPJ London.`)
+  return pageMeta({
+    title: `${p.title} | Projects | IPJ London`,
     description,
-    alternates: { canonical: `/projects/${p.slug}` },
-    openGraph: {
-      type: 'article',
-      title: `${p.title} — IPJ London`,
-      description,
-      url: `/projects/${p.slug}`,
-      images: [p.images[0]],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${p.title} — IPJ London`,
-      description,
-      images: [p.images[0]],
-    },
-  }
+    path: `/projects/${p.slug}`,
+    type: 'article',
+    image: p.images[0],
+  })
 }
 
 export default function ProjectPage({ params }: { params: { slug: string } }) {

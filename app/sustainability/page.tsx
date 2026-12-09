@@ -1,14 +1,15 @@
 import Image from 'next/image'
-import type { Metadata } from 'next'
 import { Container } from '@/components/Container'
 import { ScriptWord } from '@/components/ScriptWord'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Sustainability',
+export const metadata = pageMeta({
+  title: 'Our Commitment to Sustainability | IPJ London',
   description:
-    'Green is our colour. Policy & governance, measurable targets, earth-sensitive materials and fair treatment of people — sustainability runs through everything IPJ London does.',
-  alternates: { canonical: '/sustainability' },
-}
+    'Green is our colour. From policy and measurable targets to earth-sensitive materials and fair treatment of people, sustainability runs through everything IPJ London does.',
+  path: '/sustainability',
+  type: 'article',
+})
 
 const FOCUS = [
   {

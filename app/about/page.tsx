@@ -1,18 +1,19 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import type { Metadata } from 'next'
 import { Container } from '@/components/Container'
 import { ScriptWord } from '@/components/ScriptWord'
 import { SectionLabel } from '@/components/SectionLabel'
 import { ManufacturerGrid } from '@/components/ManufacturerGrid'
 import { TEAM } from '@/lib/team'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'About',
+export const metadata = pageMeta({
+  title: 'About IPJ London | Meet the Team',
   description:
-    'IPJ London provides furniture consultancy, interior design and project management services. Meet the team behind our commercial and residential projects.',
-  alternates: { canonical: '/about' },
-}
+    "Our mission is to make productivity part of the furniture in your organisation. Meet the team behind IPJ London's commercial and residential projects.",
+  path: '/about',
+  type: 'article',
+})
 
 export default function AboutPage() {
   return (

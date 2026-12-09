@@ -1,8 +1,12 @@
-export const metadata = {
-  title: 'Privacy Policy',
-  description: 'How IPJ London collects and uses personal data on ipjlondon.com.',
-  alternates: { canonical: '/privacy-policy' },
-}
+import { pageMeta } from '@/lib/seo'
+
+export const metadata = pageMeta({
+  title: 'Privacy Policy | IPJ London',
+  description:
+    'How IPJ London collects, uses and protects your personal data when you use our website or get in touch with our team.',
+  path: '/privacy-policy',
+  type: 'article',
+})
 
 # Privacy Policy
 

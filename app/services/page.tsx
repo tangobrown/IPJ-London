@@ -1,15 +1,16 @@
 import Image from 'next/image'
-import type { Metadata } from 'next'
 import { Container } from '@/components/Container'
 import { ScriptWord } from '@/components/ScriptWord'
 import { SectionLabel } from '@/components/SectionLabel'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Services',
+export const metadata = pageMeta({
+  title: 'Our Services | Furniture Consultancy & Supply | IPJ London',
   description:
-    'Consulting, procurement, completion and aftercare — plus commercial and residential furniture supply, move management, space utilisation surveys and global delivery.',
-  alternates: { canonical: '/services' },
-}
+    'Next-gen spaces, delivered sustainably. We source and supply furniture that elevates your workspace — consulting, procurement, completion and aftercare.',
+  path: '/services',
+  type: 'article',
+})
 
 const OFFER = [
   {

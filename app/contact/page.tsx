@@ -1,14 +1,15 @@
-import type { Metadata } from 'next'
 import { Container } from '@/components/Container'
 import { ContactForm } from '@/components/ContactForm'
 import { SITE } from '@/lib/site'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Contact',
+export const metadata = pageMeta({
+  title: 'Contact Us | Talk to Our Team | IPJ London',
   description:
-    'Ready to create your perfect home for work? Send IPJ London your project enquiry or any questions for our team.',
-  alternates: { canonical: '/contact' },
-}
+    'Ready to create your perfect home for work? Send us your project enquiry or any questions and our friendly team will be in touch. Contact IPJ London today.',
+  path: '/contact',
+  type: 'article',
+})
 
 const mapSrc =
   'https://maps.google.com/maps?q=IPJ%20London%2C%203-4%20Hardwick%20Street%2C%20London%20EC1R%204RB&z=15&output=embed'

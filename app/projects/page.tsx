@@ -1,15 +1,16 @@
-import type { Metadata } from 'next'
 import { Container } from '@/components/Container'
 import { ScriptWord } from '@/components/ScriptWord'
 import { ProjectsGrid, type GridProject } from '@/components/ProjectsGrid'
 import { PROJECTS } from '@/lib/projects'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Projects',
+export const metadata = pageMeta({
+  title: 'Our Projects | Featured Showcase | IPJ London',
   description:
-    'A portfolio of IPJ London’s featured commercial and residential furniture projects across the UK, Europe and beyond.',
-  alternates: { canonical: '/projects' },
-}
+    'Explore featured projects where IPJ London has transformed commercial and residential spaces across the UK, Europe and beyond. View our portfolio or get in touch.',
+  path: '/projects',
+  type: 'article',
+})
 
 const gridProjects: GridProject[] = PROJECTS.map((p) => ({
   slug: p.slug,

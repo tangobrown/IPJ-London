@@ -1,17 +1,17 @@
 import Image from 'next/image'
-import type { Metadata } from 'next'
 import { Container } from '@/components/Container'
 import { ScriptWord } from '@/components/ScriptWord'
 import { ArrowButton } from '@/components/ArrowButton'
 import { FeaturedSlideshow, type Slide } from '@/components/FeaturedSlideshow'
 import { getProject } from '@/lib/projects'
-import { SITE } from '@/lib/site'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'IPJ London — Furniture Consultancy',
-  description: SITE.description,
-  alternates: { canonical: '/' },
-}
+export const metadata = pageMeta({
+  title: 'IPJ London | Furniture Consultancy in London',
+  description:
+    'IPJ London is a furniture consultancy with international influence, peerless expertise and close ties to premier manufacturers. Bring your workspace to life.',
+  path: '/',
+})
 
 const FEATURED_SLUGS = [
   'britishland-199-bishopsgate',
