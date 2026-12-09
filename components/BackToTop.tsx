@@ -7,10 +7,25 @@ export function BackToTop() {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > window.innerHeight)
-    onScroll()
+    const footer = document.querySelector('footer')
+    let footerVisible = false
+    const compute = () =>
+      setVisible(window.scrollY > window.innerHeight && !footerVisible)
+    const onScroll = () => compute()
+    // Hide the button once the footer is in view so it never overlaps footer text.
+    const io = footer
+      ? new IntersectionObserver((entries) => {
+          footerVisible = entries[0].isIntersecting
+          compute()
+        })
+      : null
+    if (io && footer) io.observe(footer)
+    compute()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      io?.disconnect()
+    }
   }, [])
 
   const toTop = useCallback(() => {

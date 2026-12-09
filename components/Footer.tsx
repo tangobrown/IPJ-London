@@ -7,6 +7,7 @@ import { SITE } from '@/lib/site'
 const footerLink = 'text-green-500 hover:text-white'
 
 export function Footer() {
+  const year = new Date().getFullYear()
   return (
     <footer className="bg-footer text-white">
       <div className="mx-auto w-full max-w-site px-5 pb-8 pt-16 lg:px-8 lg:pt-24">
@@ -56,9 +57,6 @@ export function Footer() {
               <a href={SITE.phoneHref} className={footerLink}>
                 {SITE.phoneDisplay}
               </a>
-              <Link href="/privacy-policy" className={footerLink}>
-                Privacy Policy
-              </Link>
             </div>
           </div>
 
@@ -74,16 +72,29 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center gap-2.5 border-t border-footer-rule pt-6 text-[18px] lg:mt-24">
-          <Link href="/privacy-policy" className={footerLink}>
-            Privacy Policy
-          </Link>
-          <span className="text-footer-muted">|</span>
-          <a href="#" className={footerLink}>
-            Terms &amp; Conditions
-          </a>
-          <span className="text-footer-muted">|</span>
-          <span className="text-footer-muted">© Copyright 2024 - IPJ London</span>
+        <div className="mt-12 flex flex-col gap-3 border-t border-footer-rule pt-6 text-[18px] lg:mt-24 md:flex-row md:items-center md:justify-between">
+          <p className="m-0 text-footer-muted">
+            Crafted by{' '}
+            <a
+              href="https://tangobrown.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={footerLink}
+            >
+              Tango Brown
+            </a>
+          </p>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link href="/privacy-policy" className={footerLink}>
+              Privacy Policy
+            </Link>
+            <span className="text-footer-muted">|</span>
+            <a href="#" className={footerLink}>
+              Terms &amp; Conditions
+            </a>
+            <span className="text-footer-muted">|</span>
+            <span className="text-footer-muted">© Copyright {year} - IPJ London</span>
+          </div>
         </div>
       </div>
     </footer>
